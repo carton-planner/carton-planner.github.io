@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-/Twh/1G8m5VICvcBrf1DdOJqU8GjS6n3ptTxQUz5BP4='; img-src data:; script-src https://static.cloudflareinsights.com/beacon.min.js; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'" />
+<title>Worked example: checking whether an item fits a box with padding · Carton Planner</title>
+<meta name="description" content="How padding on each side changes whether an item fits a box: an exact fit, a box 5 mm too low, and why a box measured outside gets no answer." />
+<link rel="canonical" href="https://carton-planner.github.io/examples/fit-with-padding/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237c4a1d'/%3E%3Cpath d='M7 12l9-5 9 5v10l-9 5-9-5z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 12l9 5 9-5M16 17v10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+<meta property="og:title" content="Worked example: checking whether an item fits a box with padding" />
+<meta property="og:description" content="How padding on each side changes whether an item fits a box: an exact fit, a box 5 mm too low, and why a box measured outside gets no answer." />
+<meta property="og:url" content="https://carton-planner.github.io/examples/fit-with-padding/" />
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:2rem 1rem;color:#1c1917;background:#fafaf9}h1{font-size:1.75rem;line-height:1.2}h2{font-size:1.15rem;margin-top:2rem}a{color:#7c4a1d}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #d6d3d1;padding:.4rem .5rem;text-align:left;vertical-align:top}footer{margin-top:3rem;font-size:.9rem;color:#57534e}footer nav{display:flex;flex-wrap:wrap;gap:0 1rem}footer nav a,footer nav span{padding:.25rem 0}footer nav[aria-label=Information] a,footer nav[aria-label=Information] span{white-space:nowrap}@media(max-width:30rem){table{font-size:.8rem}th,td{padding:.4rem .25rem}}figure{margin:1.5rem 0}figure svg{max-width:100%;height:auto}figcaption{font-size:.9rem;color:#57534e}.small{font-size:.9rem;color:#57534e}.try{margin:1.5rem 0 .5rem}a.button{display:inline-block;background:#7c4a1d;color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}a.button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}td,th{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"da2c0a051fba4e1880bddd01e038c77d"}'></script>
+</head>
+<body>
+<header><nav aria-label="Site"><a href="https://carton-planner.github.io/">← Carton Planner</a> · <a href="https://carton-planner.github.io/guide/">Guide</a></nav></header>
+<main>
+<h1>Worked example: checking whether an item fits a box with padding</h1>
+<p>An item may fit a box on paper and still not fit once you add wrapping. This page works through one item and three boxes with
+5 mm of padding on every side, then a book that only fits when turned, with the planner's real results.</p>
+<h2>The rule: padding comes off every side</h2>
+<p>Clearance is the room you want free between the item and each wall. It is taken off each inside size twice, once at each end:
+with 5 mm, a box 100 mm long inside leaves 90 mm, 50 mm leaves 40 mm, and 40 mm leaves 30 mm. The item must fit in what is left, in some
+way of turning it at right angles.</p>
+<h2>The item and the boxes</h2>
+<p>A gift set of 90 × 40 × 30 mm, outside, with 5 mm clearance.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Box</th><th scope="col">Measured</th><th scope="col">Usable after 5 mm on each side (mm)</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Snug mailer</th><td>Inside 100 × 50 × 40 mm</td><td>90 × 40 × 30</td><td>Fits, exactly</td></tr>
+<tr><th scope="row">Flat mailer</th><td>Inside 120 × 80 × 35 mm</td><td>110 × 70 × 25</td><td>Does not fit any way round</td></tr>
+<tr><th scope="row">Box measured outside</th><td>Outside 110 × 60 × 50 mm</td><td>—</td><td>No result: measured outside</td></tr>
+</tbody></table></div>
+<h2>Why each result</h2>
+<ul>
+<li><strong>Snug mailer: an exact fit.</strong> The usable space is exactly 90 × 40 × 30 mm, the item's own size, so it fits
+with the padding all round and no room to spare. It fits only one way round: the planner checks every way.</li>
+<li><strong>Flat mailer: 5 mm too low.</strong> The box is bigger in length and width, but 35 mm high inside leaves 25 mm after
+padding, and the item's smallest side is 30 mm. No way of turning it helps: the closest is 5 mm too much on one side. Less padding at the top
+and bottom, or a taller box, would solve it.</li>
+<li><strong>Box measured outside: no answer.</strong> It was measured outside. Walls take up space, and their thickness is not known, so the
+planner gives no result until you enter the inside size (outside less two walls).</li>
+</ul>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" role="img" aria-label="1 packed in a usable space of 90 by 40 by 30 mm."><defs><filter id="d6soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.66"/></filter><filter id="d6tight" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter></defs><polygon class="ground" filter="url(#d6soft)" points="207.65,157.5 364.6,248.12 292.06,290 135.1,199.38"/><polygon class="k flap-l" points="207.65,92.77 135.1,134.65 92.62,51.88 165.16,10"/><polygon class="k flap-r" points="207.65,92.77 346.14,172.73 367.38,131.34 228.89,51.39"/><polygon class="k in-l" points="207.65,157.5 141.7,195.57 141.7,134.65 207.65,96.58"/><polygon class="k in-r" points="207.65,157.5 339.54,233.65 339.54,172.73 207.65,96.58"/><polygon class="k floor" points="207.65,157.5 339.54,233.65 273.6,271.72 141.7,195.57"/><polygon class="k rim" points="207.65,92.77 207.65,96.58 141.7,134.65 135.1,134.65"/><polygon class="k rim" points="207.65,92.77 346.14,172.73 339.54,172.73 207.65,96.58"/><polygon class="contact" filter="url(#d6tight)" points="207.65,165.11 329.52,235.48 273.6,267.76 151.72,197.4"/><polygon class="solid kinded side" fill="#3e699a" points="326.35,226.03 273.6,256.49 273.6,210.8 326.35,180.34"/><polygon class="solid kinded front" fill="#497bb6" points="154.89,187.96 273.6,256.49 273.6,210.8 154.89,142.27"/><polygon class="solid kinded lid" fill="#5896de" points="207.65,111.81 326.35,180.34 273.6,210.8 154.89,142.27"/><polygon class="k glass out-r" points="346.14,237.46 273.6,279.34 273.6,214.61 346.14,172.73"/><polygon class="k glass out-l" points="135.1,199.38 273.6,279.34 273.6,214.61 135.1,134.65"/><polygon class="k rim" points="339.54,172.73 346.14,172.73 273.6,214.61 273.6,210.8"/><polygon class="k rim" points="141.7,134.65 273.6,210.8 273.6,214.61 135.1,134.65"/>
+  </svg>
+<figcaption>The gift set in the Snug mailer: the item fills the usable space exactly, inside the 5 mm clearance (the outer outline).</figcaption></figure>
+<p class="try"><a class="button" href="https://carton-planner.github.io/?example=ex1">Open “Exact fit with padding” in the planner</a></p>
+<p class="small">The planner opens with this example. If you already have a project there, it asks before replacing it, and
+“Undo restore” brings yours back. Nothing you enter is uploaded.</p>
+<h2>A second case: turning a book</h2>
+<p>A book of 240 × 170 × 30 mm and 2 mm of clearance. In the Book box (inside 180 × 250 × 40 mm), it fits
+only when turned so that its 240 mm side lies along the box's 250 mm side. In the Slim box (inside 250 × 180 × 25 mm),
+2 mm at the top and bottom leave 21 mm, too little for a 30 mm book, whichever way it is turned.</p>
+<p class="try"><a class="button" href="https://carton-planner.github.io/?example=ex2">Open “Turn it to fit” in the planner</a></p>
+<p class="small">The planner opens with this example. If you already have a project there, it asks before replacing it, and
+“Undo restore” brings yours back. Nothing you enter is uploaded.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Sizes only. A fit with clearance does not show that the item is protected: that depends on the cushioning material and the item.</li>
+<li>The item is treated as a rigid box, turned at right angles. Rounded or soft items are not covered.</li>
+<li>Measure inside the box, wall to wall, and try the item before you rely on the result.</li>
+</ul>
+</main>
+<footer>
+<nav aria-label="Worked examples">Also: <a href="https://carton-planner.github.io/examples/mixed-order/">choosing cartons for a mixed order</a></nav>
+<nav aria-label="Information"><a href="https://carton-planner.github.io/about/">About</a> <a href="https://carton-planner.github.io/contact/">Contact</a> <a href="https://carton-planner.github.io/privacy/">Privacy</a> <a href="https://carton-planner.github.io/cookies/">Cookies</a> <a href="https://carton-planner.github.io/terms/">Terms of use</a> </nav>
+<p>Results worked out by the planner on 12 December 2026. Sizes only: see what the result does not tell you, above.</p>
+<p>© 2026 Carton Planner. All rights reserved.</p>
+</footer>
+</body>
+</html>

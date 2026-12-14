@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-/Twh/1G8m5VICvcBrf1DdOJqU8GjS6n3ptTxQUz5BP4='; img-src data:; script-src https://static.cloudflareinsights.com/beacon.min.js; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'" />
+<title>Worked example: choosing cartons for a mixed order · Carton Planner</title>
+<meta name="description" content="Which carton is cheapest for 13 mixed items with 5 mm padding, and how many of a smaller one you would need: a worked example with real results." />
+<link rel="canonical" href="https://carton-planner.github.io/examples/mixed-order/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237c4a1d'/%3E%3Cpath d='M7 12l9-5 9 5v10l-9 5-9-5z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 12l9 5 9-5M16 17v10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+<meta property="og:title" content="Worked example: choosing cartons for a mixed order" />
+<meta property="og:description" content="Which carton is cheapest for 13 mixed items with 5 mm padding, and how many of a smaller one you would need: a worked example with real results." />
+<meta property="og:url" content="https://carton-planner.github.io/examples/mixed-order/" />
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:2rem 1rem;color:#1c1917;background:#fafaf9}h1{font-size:1.75rem;line-height:1.2}h2{font-size:1.15rem;margin-top:2rem}a{color:#7c4a1d}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #d6d3d1;padding:.4rem .5rem;text-align:left;vertical-align:top}footer{margin-top:3rem;font-size:.9rem;color:#57534e}footer nav{display:flex;flex-wrap:wrap;gap:0 1rem}footer nav a,footer nav span{padding:.25rem 0}footer nav[aria-label=Information] a,footer nav[aria-label=Information] span{white-space:nowrap}@media(max-width:30rem){table{font-size:.8rem}th,td{padding:.4rem .25rem}}figure{margin:1.5rem 0}figure svg{max-width:100%;height:auto}figcaption{font-size:.9rem;color:#57534e}.small{font-size:.9rem;color:#57534e}.try{margin:1.5rem 0 .5rem}a.button{display:inline-block;background:#7c4a1d;color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}a.button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}td,th{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"da2c0a051fba4e1880bddd01e038c77d"}'></script>
+</head>
+<body>
+<header><nav aria-label="Site"><a href="https://carton-planner.github.io/">← Carton Planner</a> · <a href="https://carton-planner.github.io/guide/">Guide</a></nav></header>
+<main>
+<h1>Worked example: choosing cartons for a mixed order</h1>
+<p>You ship mugs, books and gift boxes together, and you stock three carton sizes at different prices. Which carton should this order go in?
+Does everything fit in one, and would two of the cheap small cartons cost less than one bigger carton? This page works through one such
+order with the planner and explains each number.</p>
+<h2>The order</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Outside size</th><th scope="col">How many</th><th scope="col">Sides that may point up</th></tr></thead>
+<tbody>
+<tr><th scope="row">Boxed mug</th><td>120 × 90 × 100 mm</td><td>6</td><td>Height only</td></tr>
+<tr><th scope="row">Book</th><td>240 × 170 × 30 mm</td><td>4</td><td>Any side</td></tr>
+<tr><th scope="row">Gift box</th><td>100 × 100 × 60 mm</td><td>3</td><td>Any side</td></tr>
+</tbody></table></div>
+<p>13 items in all. The mugs are in their own boxes and must stay the right way up, so they are only turned around their height; the books and
+gift boxes may be turned any way at right angles.</p>
+<h2>The cartons, and the padding</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Carton</th><th scope="col">Inside size</th><th scope="col">Price</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large carton</th><td>500 × 400 × 300 mm</td><td>2.40</td></tr>
+<tr><th scope="row">Medium carton</th><td>380 × 280 × 210 mm</td><td>1.30</td></tr>
+<tr><th scope="row">Small carton</th><td>300 × 200 × 200 mm</td><td>0.80</td></tr>
+</tbody></table></div>
+<p>The clearance is 5 mm on every side, for wrapping. It is taken off each inside size twice, once at each wall: a carton 380 mm long inside
+leaves 370 mm for the items.</p>
+<h2>The result</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Carton</th><th scope="col">Usable space (mm)</th><th scope="col">Fits in one carton</th><th scope="col">Cartons needed</th><th scope="col">Cost</th><th scope="col">Usable space filled (first carton)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large carton</th><td>490 × 390 × 290</td><td>All 13</td><td>1</td><td>2.40 × 1 = 2.40</td><td>23.8%</td></tr>
+<tr><th scope="row">Medium carton</th><td>370 × 270 × 200</td><td>All 13</td><td>1</td><td>1.30 × 1 = 1.30</td><td>65.9%</td></tr>
+<tr><th scope="row">Small carton</th><td>290 × 190 × 190</td><td>7 of 13 (found)</td><td>2</td><td>0.80 × 2 = 1.60</td><td>76.3%</td></tr>
+</tbody></table></div>
+<p><strong>Recommended: 1 × Medium carton, 1.30.</strong> It is the smallest of the three that takes all 13, and the lowest cost
+possible with these cartons: the planner proves that no mix of them, in any arrangement, costs less. The Large carton also takes
+everything but costs 2.40. The Small carton holds 7 of the 13 in the arrangement found, so two are needed, costing 1.60.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" role="img" aria-label="13 packed in a usable space of 370 by 270 by 200 mm."><defs><filter id="d5soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.35"/></filter><filter id="d5tight" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter></defs><polygon class="ground" filter="url(#d5soft)" points="219.88,156.95 361.02,238.43 271.7,290 130.56,208.51"/><polygon class="k flap-l" points="219.88,81.23 130.56,132.8 94,61.57 183.31,10"/><polygon class="k flap-r" points="219.88,81.23 339.06,150.05 366,97.56 246.82,28.75"/><polygon class="k in-l" points="219.88,156.95 136.24,205.23 136.24,132.8 219.88,84.51"/><polygon class="k in-r" points="219.88,156.95 333.39,222.48 333.39,150.05 219.88,84.51"/><polygon class="k floor" points="219.88,156.95 333.39,222.48 249.75,270.77 136.24,205.23"/><polygon class="k rim" points="219.88,81.23 219.88,84.51 136.24,132.8 130.56,132.8"/><polygon class="k rim" points="219.88,81.23 339.06,150.05 333.39,150.05 219.88,84.51"/><polygon class="contact" filter="url(#d5tight)" points="219.88,158.67 330.64,222.62 273.64,255.52 162.88,191.58"/><polygon class="contact" filter="url(#d5tight)" points="166.11,189.71 256.8,242.07 237.8,253.04 147.11,200.68"/><polygon class="solid kinded side" fill="#3e699a" points="327.41,219.03 273.64,250.07 273.64,215.58 327.41,184.54"/><polygon class="solid kinded front" fill="#497bb6" points="166.11,187.99 273.64,250.07 273.64,215.58 166.11,153.5"/><polygon class="solid kinded lid" fill="#5896de" points="219.88,122.45 327.41,184.54 273.64,215.58 166.11,153.5"/><path class="seam" d="M255.72,143.15L201.95,174.19"/><path class="seam" d="M201.95,208.68L201.95,174.19"/><path class="seam" d="M291.57,163.84L237.8,194.89"/><path class="seam" d="M237.8,229.38L237.8,194.89"/><path class="seam" d="M192.99,137.97L300.53,200.06"/><path class="seam" d="M300.53,234.55L300.53,200.06"/><polygon class="solid kinded side" fill="#3e835d" points="255.72,239.73 237.8,250.07 237.8,215.58 255.72,205.23"/><polygon class="solid kinded front" fill="#499b6d" points="148.18,198.34 237.8,250.07 237.8,215.58 148.18,163.84"/><polygon class="solid kinded lid" fill="#58bc85" points="166.11,153.5 255.72,205.23 237.8,215.58 148.18,163.84"/><path class="seam" d="M195.98,170.74L178.06,181.09"/><path class="seam" d="M178.06,215.58L178.06,181.09"/><path class="seam" d="M225.85,187.99L207.93,198.34"/><path class="seam" d="M207.93,232.83L207.93,198.34"/><polygon class="solid kinded side" fill="#af7e2d" points="321.44,181.09 249.75,222.48 249.75,201.79 321.44,160.39"/><polygon class="solid kinded front" fill="#ce9435" points="148.18,163.84 249.75,222.48 249.75,201.79 148.18,143.15"/><polygon class="solid kinded lid" fill="#fbb441" points="219.88,101.76 321.44,160.39 249.75,201.79 148.18,143.15"/><path class="seam" d="M270.66,131.08L198.97,172.47"/><path class="seam" d="M198.97,193.16L198.97,172.47"/><path class="seam" d="M321.44,170.74L249.75,212.13"/><path class="seam" d="M148.18,153.5L249.75,212.13"/><polygon class="k glass out-r" points="339.06,225.76 249.75,277.32 249.75,201.61 339.06,150.05"/><polygon class="k glass out-l" points="130.56,208.51 249.75,277.32 249.75,201.61 130.56,132.8"/><polygon class="k rim" points="333.39,150.05 339.06,150.05 249.75,201.61 249.75,198.34"/><polygon class="k rim" points="136.24,132.8 249.75,198.34 249.75,201.61 130.56,132.8"/>
+  </svg>
+<figcaption>The Medium carton as the planner packs it: every one of the 13 items, inside the 5 mm clearance (the outer outline).
+Mugs blue, books amber, gift boxes green. In the planner you can turn this in 3D and print a plan with the position of each block.</figcaption></figure>
+<h2>Reading the result</h2>
+<ul>
+<li><strong>“Proven” and “found”.</strong> For the arrangement in the Medium carton and for the cost, the planner proved the answer. When a
+search does not finish, the planner says “found” instead, and a better answer may exist.</li>
+<li><strong>Prices are yours.</strong> Use what a carton really costs you, with packing material if you like; the plan with the lowest total is
+recommended.</li>
+<li><strong>Several cartons.</strong> When no single carton takes everything, the planner shows a plan with several, and which items go in each.</li>
+</ul>
+<p class="try"><a class="button" href="https://carton-planner.github.io/?example=ex4">Open “A mixed order” in the planner</a></p>
+<p class="small">The planner opens with this example. If you already have a project there, it asks before replacing it, and
+“Undo restore” brings yours back. Nothing you enter is uploaded.</p>
+<h2>What this does not tell you</h2>
+<ul>
+<li>Sizes only. A fit does not show that anything is protected, or that the parcel survives shipping. Fragile items need proper cushioning, which
+a uniform clearance does not design.</li>
+<li>Items are rigid boxes, turned at right angles and packed touching each other. Irregular or soft items are not covered.</li>
+<li>Weight, carrier size limits and how the carton is closed are not checked.</li>
+<li>Measure, and try the items in the carton before you rely on a result.</li>
+</ul>
+<h2>Do it with your own order</h2>
+<ol>
+<li>Open the planner, and enter one row per kind of item with its outside size and how many.</li>
+<li>Set the clearance you want on each side.</li>
+<li>Add every carton you could use, measured inside, with its price.</li>
+<li>Read the recommended plan at the top of the results, and turn it in 3D.</li>
+</ol>
+</main>
+<footer>
+<nav aria-label="Worked examples">Also: <a href="https://carton-planner.github.io/examples/fit-with-padding/">checking whether an item fits a box with padding</a></nav>
+<nav aria-label="Information"><a href="https://carton-planner.github.io/about/">About</a> <a href="https://carton-planner.github.io/contact/">Contact</a> <a href="https://carton-planner.github.io/privacy/">Privacy</a> <a href="https://carton-planner.github.io/cookies/">Cookies</a> <a href="https://carton-planner.github.io/terms/">Terms of use</a> </nav>
+<p>Results worked out by the planner on 12 December 2026. Sizes only: see what the result does not tell you, above.</p>
+<p>© 2026 Carton Planner. All rights reserved.</p>
+</footer>
+</body>
+</html>
